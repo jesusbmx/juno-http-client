@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.github.jesusbmx</groupId>
     <artifactId>juno-http-client</artifactId>
-    <version>1.5.7</version>
+    <version>1.5.8</version>
     <packaging>jar</packaging>
     
     <!--
@@ -22,7 +22,7 @@
         <dependency>
 	    <groupId>com.github.jesusbmx</groupId>
 	    <artifactId>juno</artifactId>
-	    <version>1.0.5</version>
+	    <version>1.0.9</version>
             <!-- 
                 El scope está establecido en provided, lo que significa que 
                 la dependencia solo se utilizará en tiempo de compilación y 
@@ -100,7 +100,25 @@
     
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.source>1.7</maven.compiler.source>
-        <maven.compiler.target>1.7</maven.compiler.target>
+        <maven.compiler.source>8</maven.compiler.source>
+        <maven.compiler.target>8</maven.compiler.target>
     </properties>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.5.0</version>
+                <configuration>
+                    <archive>
+                        <manifestEntries>
+                            <!-- Nombre de modulo fijo (JPMS): no depende del nombre del .jar -->
+                            <Automatic-Module-Name>juno.http.client</Automatic-Module-Name>
+                        </manifestEntries>
+                    </archive>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>
