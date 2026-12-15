@@ -6,16 +6,44 @@
 To include Juno in your project using Gradle, add the following dependency:
 ```
 dependencies {
-  implementation 'com.github.jesusbmx:juno:1.0.5'
-  implementation 'com.github.jesusbmx:juno-http-client:1.5.7'
+  implementation 'com.github.jesusbmx:juno:1.0.9'
+  implementation 'com.github.jesusbmx:juno-http-client:1.5.8'
 }
 ```
 
 Alternatively, you can download the JAR file directly from [JitPack](https://jitpack.io/#jesusbmx/juno-http-client):
 
-Download [juno.jar](https://jitpack.io/com/github/jesusbmx/juno/1.0.5/juno-1.0.5.jar)
+Download [juno.jar](https://jitpack.io/com/github/jesusbmx/juno/1.0.9/juno-1.0.9.jar)
 
-Download [juno-http-client.jar](https://jitpack.io/com/github/jesusbmx/juno-http-client/1.5.7/juno-http-client-1.5.7.jar)
+Download [juno-http-client.jar](https://jitpack.io/com/github/jesusbmx/juno-http-client/1.5.8/juno-http-client-1.5.8.jar)
+
+## Requirements
+
+- **Java 8 or newer.** Since 1.5.8 the library is compiled for Java 8 (bytecode level 52). Version 1.5.7 and earlier targeted Java 7.
+- **Android:** Android Gradle Plugin 3.0 or newer (Java 8 bytecode support).
+- **[juno](https://github.com/jesusbmx/juno) 1.0.9 or newer.**
+- JSON, Gson and Jackson are **optional**: add only the one you use. They are declared as `provided`, so they are not pulled in transitively (see [JSON](#json), [GSON](#gson), [Jackson](#jackson)).
+
+## What's new in 1.5.8
+
+- The minimum Java version is now **8** (it was 7). It depends on `juno` 1.0.9.
+- Stable **module name** for the Java module system (JPMS): `Automatic-Module-Name: juno.http.client`. It no longer depends on the JAR file name, so IDEs such as NetBeans (macOS, Windows, Linux) resolve it consistently. See [Java modules](#java-modules-jpms).
+
+## Java modules (JPMS)
+
+The JARs declare the automatic module names **`juno`** and **`juno.http.client`**.
+
+- **Project without `module-info.java`** (or source level 8): nothing changes, use the JARs from the classpath as always.
+- **Project with `module-info.java`** (source level 9 or higher): JARs on the classpath are **not visible** to your module. Add them to the **module path** (NetBeans: *Project Properties → Libraries → Modulepath*; Maven and Gradle do this for you) and declare them:
+
+```java
+module your.app {
+  requires juno;
+  requires juno.http.client;
+  // plus the module of the JSON / Gson / Jackson library you use.
+  // Check its name with: jar --describe-module --file <library>.jar
+}
+```
 
 
 ## [Samples](src/test/java/Samples.java)
